@@ -1,0 +1,119 @@
+# Author-confirmed metadata. No registry or journal acceptance is claimed.
+version: v0.4
+project:
+  name: Local control and repeated writes
+  description: Pure translations of one unknown integer under static additions and controlled sign
+    reversals form a recursively specified additive subgroup. In a six-bit example a head reads
+    any two binary linear forms. The least positive all-ones write multipliers are 16 for static
+    additions, 4 with conditional sign changes, and 1 with bidirectional unit shears and a second
+    unknown integer restored.
+  authors:
+  - Bo Zhou
+  responsible_maintainers:
+  - Bo Zhou
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05B25
+sources:
+- title: Local control and repeated writes
+  type: original-proof
+  relationship: other
+  id: sha256:f3d259370b1a9a43653ba7821e2269d55d33e05316270ec1cf85775b837823a9
+  location: 23 December 2026, accompanying pdfLaTeX source main.tex
+  note: The manuscript and this standalone proof were developed together and remain unpublished.
+    The planned public formalization would be the first presentation of this specific result,
+    rather than a priority claim for its classical background.
+- title: The invariant factors of the incidence matrices of points and subspaces in PG(n,q) and
+    AG(n,q)
+  authors:
+  - Chandler, David B.
+  - Sin, Peter
+  - Xiang, Qing
+  id: https://arxiv.org/abs/math/0312506
+  relationship: background
+  type: paper
+- title: Arithmetic tensor geometry
+  id: https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md
+  relationship: background
+  type: paper
+  note: Inspiration for arithmetic constraints and operational resources; not a premise of the formal theorem.
+related_formalizations:
+- id: sha256:a8bc1d7106615d858f810e636510ee15d65794b2e24cd18f91984c5d3f7f7891
+  relationship: builds-on
+  note: Prior internal proof development, including the earlier source modules. This package extracts
+    the relevant proofs into Solution.lean.
+status:
+  scope: The measured resource is the number of repeated writes to one register with arbitrary finite
+    correction length. The general result is the recursive single-register closure for a specified
+    translation subgroup and Boolean tests. Its product expansion, the general two-register characterization,
+    the infinite-rectangle counterexample and arbitrary window classifications are outside the recorded
+    declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+  main_results:
+  - declaration: LocalWords.closure
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: Six.least_multipliers
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 family (Astra, predominant research contributor)
+    framework: Multi-agent ChatGPT research and Codex-assisted local proof extraction
+    tool_setup: AI-assisted mathematical development, Lean 4, Mathlib, Python, Lake Comparator and
+      pdfLaTeX.
+    prompting_notes: Select a narrow theorem, retain its operational hypotheses, give a proof and
+      audit it against the manuscript.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Windows workstation and remote model inference
+  spend_usd: not tracked
+  notes: Bo Zhou initiated and directed the broader research and coordinated the exploration.
+    Astra agents contributed substantially to formulation, derivations, examples, formalization,
+    literature searches and writing. The review is AI-led and machine-checked;
+    no independent full human proof review is claimed. Full historical model attribution is unavailable.
+fidelity:
+  divergences: The measured resource is the number of repeated writes to one register with arbitrary
+    finite correction length. The general result is the recursive single-register closure for a
+    specified translation subgroup and Boolean tests. Its product expansion, the general two-register
+    characterization, the infinite-rectangle counterexample and arbitrary window classifications
+    are outside the recorded declarations.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Independent Astra AI agents on earlier drafts
+  - Codex on this extraction
+  notes: Earlier review addressed the underlying notes. The standalone extraction was locally checked
+    against the selected declarations. No human author verification or journal review is represented.
+alignment:
+  statements:
+  - source: Proposition 1, single-register recursive closure
+    lean: LocalWords.closure
+    module: Solution
+    status: proved
+  - source: Section 2, Theorem 2, all three minima
+    lean: Six.least_multipliers
+    module: Solution
+    status: proved
+acknowledgements: Lean, Mathlib and the PalomarTemplate project. Upstream software retains its own
+  licences.
